@@ -23,5 +23,5 @@ TestResults.xml
 .cache/
 *.tmp
 *.log
-/target/
-/.idea/
+target/
+.idea/

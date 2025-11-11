@@ -2,13 +2,11 @@ package jm.task.core.jdbc.dao;
 
 
 import jm.task.core.jdbc.model.User;
-
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 
-
-import java.sql.*;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -68,14 +66,19 @@ public class UserHibernateDaoImpl implements UserDao {
     public void removeUserById(long id) {
         try (Session session = getSessionFactory().openSession()) {
             Transaction transaction = session.beginTransaction();
-            User user = session.find(User.class, id);
-            if (user != null) {
-                session.delete(user);
-            }
+            int result = session.createQuery("DELETE FROM User WHERE id = :userId")
+                    .setParameter("userId", id)
+                    .executeUpdate();
+
             transaction.commit();
+            if (result == 0) {
+                throw new RuntimeException("Пользователь с id: " + id + " не найден");
+            }
         } catch (Exception e) {
             throw new RuntimeException("Ошибка удаления пользователя с id: " + id, e);
         }
+
+
     }
 
     @Override

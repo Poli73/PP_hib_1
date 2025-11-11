@@ -8,9 +8,6 @@ import org.hibernate.cfg.Configuration;
 import org.hibernate.cfg.Environment;
 import org.hibernate.service.ServiceRegistry;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
 import java.util.Properties;
 
 public class Util {
@@ -26,27 +23,6 @@ public class Util {
             System.err.println("JDBC драйвер не найден: " + e.getMessage());
         }
     }
-
-
-//    public static Util getInstance() {
-//        if (instance == null) {
-//            synchronized (Util.class) {
-//                if (instance == null) {
-//                    instance = new Util();
-//                }
-//            }
-//        }
-//        return instance;
-//    }
-//
-//    public Connection getConnection() {
-//        try {
-//            return DriverManager.getConnection(URL, USER, PASSWORD);
-//        } catch (SQLException e) {
-//            System.out.println("Ошибка при подключении к базе данных: " + e.getMessage());
-//            throw new RuntimeException();
-//        }
-//    }
 
 
     private static SessionFactory sessionFactory;
